@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "releaseguard-minion"
+version = "0.1.0"
+description = "ReleaseGuard Minion — OpenMinion 0.1 SDK-powered PR & Release Audit Agent for Cortensor Hackathon #5"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+  "openminion>=0.1.0",
+  "pydantic>=2.0",
+  "rich>=13.0",
+]
+
+[project.scripts]
+releaseguard = "releaseguard.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["releaseguard*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

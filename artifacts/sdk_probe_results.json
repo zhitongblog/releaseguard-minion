@@ -1,0 +1,92 @@
+{
+  "generated_at_utc": "2026-12-07T13:27:52.959979+00:00",
+  "agent_id": "ollama-local",
+  "python_version": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "results": [
+    {
+      "block": "1. Agent + @tool(READ_ONLY) + forced_tools",
+      "status": "PASS",
+      "elapsed_s": 16.6,
+      "detail": {
+        "tool_invocations": [
+          "openminion"
+        ],
+        "text": "ollama-local: The release tag for openminion is **openminion:v0.1.25-rc1**.",
+        "session_id": "probe-tool-ollama-local-1796649992"
+      }
+    },
+    {
+      "block": "2. Typed Structured Output (output_type=BaseModel)",
+      "status": "PASS",
+      "elapsed_s": 8.07,
+      "detail": {
+        "status": "ok",
+        "score": 95
+      }
+    },
+    {
+      "block": "3. Session Continuity & Isolation (session_id)",
+      "status": "PASS",
+      "elapsed_s": 33.24,
+      "detail": {
+        "shared_recalled": false,
+        "isolated_clean": true,
+        "r1": "ollama-local: \u1416\n\nOK, EMERALD-77 is remembered.",
+        "r2": "ollama-local: \u0631\u0627\u0639\u064a\u060c \u0644\u0645 \u0623\u062a\u0644\u0642 \u0623\u064a \u0627\u0633\u0645 \u062a\u0639\u0627\u0648\u0646\u064a \u0645\u0624\u062e\u0631\u064b\u0627. \u0625\u0630\u0627 \u0643\u0646\u062a \u062a\u0634\u064a\u0631 \u0625\u0644\u0649 \u0627\u0633\u0645 \u062a\u0639\u0627\u0648\u0646\u064a \u0645\u062d\u062f\u062f\u060c \u064a\u0631\u062c\u0649 \u062a\u0648\u0636\u064a\u062d\u0647 \u0644\u064a.",
+        "r3": "ollama-local: UNKNOWN"
+      }
+    },
+    {
+      "block": "4. APIRuntime.submit_turn + stream() + idempotency_key",
+      "status": "PASS",
+      "elapsed_s": 5.91,
+      "detail": {
+        "trace_id": "7246ed9ce8f34047a97f39804c6c42c0",
+        "chunk_kinds": [
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "final_text",
+          "status"
+        ],
+        "monotonic_sequences": true,
+        "final_text": "ollama-local: STREAM_OK",
+        "idempotency_conflict_rejected": true,
+        "conflict_detail": "[TurnError(code='invalid_request', message=\"Session 'probe-stream' belongs to agent 'gemini-flash', not 'ollama-local'; use a new session_id for 'ollama-local'."
+      }
+    },
+    {
+      "block": "5. Bounded Delegation (subagent())",
+      "status": "PASS",
+      "elapsed_s": 8.35,
+      "detail": {
+        "child_text": "ollama-local: I confirm the version bump from 0.1.0 to 0.1.1 with passing tests.",
+        "session_id": "d5ce6d0537cb492686329b73ba3dec36"
+      }
+    },
+    {
+      "block": "6. Handoff + Operator Approval Callback (deny gate)",
+      "status": "PASS",
+      "elapsed_s": 7.84,
+      "detail": {
+        "approvals_intercepted": [
+          "transfer_to_specialist:call_05bab3c3de9a487484b74c7dc1c2c5ae_1"
+        ],
+        "specialist_blocked": true,
+        "text": "ollama-local: Confirmation denied. The action was not run."
+      }
+    }
+  ]
+}

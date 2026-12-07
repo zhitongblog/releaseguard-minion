@@ -1,0 +1,111 @@
+{
+  "run_id": "rg-20261207-133139",
+  "started_at_utc": "2026-12-07T13:31:39.437637+00:00",
+  "target_repo": "D:\\PM\\mylife\\projects\\circuitgrid-daily",
+  "agent_id": "ollama-local",
+  "session_id": "releaseguard-rg-20261207-133139",
+  "duration_seconds": 95.81,
+  "verdict": {
+    "decision": "CHANGES_REQUESTED",
+    "risk_score": 50,
+    "headline": "Model returned non-JSON text; manual review required.",
+    "blockers": [],
+    "warnings": [
+      "Structured output validation raised AgentOutputValidationError."
+    ],
+    "highlights": [
+      "ollama-local: I couldn't provide a grounded current regulation answer because Missing live-data evidence for a freshness-sensitive answer.; Missing exact-date evidence for an exact-date freshness answer.. Please retry with live data availab"
+    ],
+    "release_notes_markdown": "ollama-local: I couldn't provide a grounded current regulation answer because Missing live-data evidence for a freshness-sensitive answer.; Missing exact-date evidence for an exact-date freshness answer.. Please retry with live data available so I can answer with sources and an exact date."
+  },
+  "peer_review": {
+    "agrees_with_verdict": true,
+    "additional_risks": [
+      "Subagent review error recorded for diagnostics: AgentOutputValidationError"
+    ],
+    "signoff_note": "Reply did not validate against SecurityPeerReview: 1 validation error for SecurityPeerReview\n  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value=\"ollama-local: I couldn't"
+  },
+  "followup_answer": "ollama-local: - Review and address the pending changes requested to ensure all issues are resolved before proceeding with the release.\n- Conduct a final code quality check and verify that the codebase meets the required standards for version 1.0.",
+  "stream_events": [
+    {
+      "schema_version": "openminion.turn-stream.v1",
+      "trace_id": "bf9f0451589a4d7b933a9905a70b699b",
+      "sequence": 1,
+      "kind": "status"
+    },
+    {
+      "schema_version": "openminion.turn-stream.v1",
+      "trace_id": "bf9f0451589a4d7b933a9905a70b699b",
+      "sequence": 2,
+      "kind": "status"
+    },
+    {
+      "schema_version": "openminion.turn-stream.v1",
+      "trace_id": "bf9f0451589a4d7b933a9905a70b699b",
+      "sequence": 3,
+      "kind": "status"
+    },
+    {
+      "schema_version": "openminion.turn-stream.v1",
+      "trace_id": "bf9f0451589a4d7b933a9905a70b699b",
+      "sequence": 4,
+      "kind": "status"
+    },
+    {
+      "schema_version": "openminion.turn-stream.v1",
+      "trace_id": "bf9f0451589a4d7b933a9905a70b699b",
+      "sequence": 5,
+      "kind": "status"
+    },
+    {
+      "schema_version": "openminion.turn-stream.v1",
+      "trace_id": "bf9f0451589a4d7b933a9905a70b699b",
+      "sequence": 6,
+      "kind": "status"
+    },
+    {
+      "schema_version": "openminion.turn-stream.v1",
+      "trace_id": "bf9f0451589a4d7b933a9905a70b699b",
+      "sequence": 7,
+      "kind": "status"
+    },
+    {
+      "schema_version": "openminion.turn-stream.v1",
+      "trace_id": "bf9f0451589a4d7b933a9905a70b699b",
+      "sequence": 8,
+      "kind": "status"
+    },
+    {
+      "schema_version": "openminion.turn-stream.v1",
+      "trace_id": "bf9f0451589a4d7b933a9905a70b699b",
+      "sequence": 9,
+      "kind": "status"
+    },
+    {
+      "schema_version": "openminion.turn-stream.v1",
+      "trace_id": "bf9f0451589a4d7b933a9905a70b699b",
+      "sequence": 10,
+      "kind": "status"
+    },
+    {
+      "schema_version": "openminion.turn-stream.v1",
+      "trace_id": "bf9f0451589a4d7b933a9905a70b699b",
+      "sequence": 11,
+      "kind": "final_text"
+    },
+    {
+      "schema_version": "openminion.turn-stream.v1",
+      "trace_id": "bf9f0451589a4d7b933a9905a70b699b",
+      "sequence": 12,
+      "kind": "status"
+    }
+  ],
+  "report_path": "D:\\PM\\mylife\\projects\\cortensor-openminion-agent\\artifacts\\rg-20261207-133139_circuitgrid-daily_audit.md",
+  "approval_granted": true,
+  "sdk_observations": [
+    "Phase 1a (Agent + 3x @tool READ_ONLY + forced_tools): PASS (summary_chars=228)",
+    "Phase 1b structured output validation failed (raw_text_len=290): fell back to text parse",
+    "Phase 2 subagent peer review hit AgentOutputValidationError: Reply did not validate against SecurityPeerReview: 1 validation error for SecurityPeerReview\n  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value=\"ollama-local: I couldn't...rces and an exact date.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid",
+    "Phase 3 (APIRuntime.submit_turn + stream() + idempotency_key + session_id): PASS (12 chunks, errors=0)"
+  ]
+}
