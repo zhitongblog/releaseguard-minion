@@ -50,7 +50,11 @@ Includes an automated 6-block SDK stress probe (`scripts/run_sdk_probe.py`, **6/
 
 ---
 
-## 4. Bonus Opportunity: Bug Report + Fix PR to `openminion/openminion`
-Our **Finding #1** (`openminion ... --json` stdout polluted by bootstrap `INFO` logs) is a clean, deterministic, 100% reproducible bug in `openminion/openminion` with a straightforward surgical fix (routing logging to `stderr` when `--json` is set). Per Hackathon #5 rules:
-1. Open a concise bug report issue at `https://github.com/openminion/openminion/issues/new`.
-2. Wait for team acknowledgement that the fix is in scope, then open a clean fix PR from your fork `https://github.com/zhitongblog/openminion` and link both in your submission!
+## 4. Filed Original Bug Reports (Bonus Track — Ready for Fix PRs Once Acknowledged)
+Per Hackathon #5 Bonus rules (we checked all existing issues first to avoid duplicates with `#882` / `#726` / `#809`), we filed **2 original, source-pinpointed bug reports** on `openminion/openminion`:
+1. **`openminion/openminion#1031`**: [`session: failed first turn (0 completed turns) permanently locks session_id to failed agent_id, blocking provider failover`](https://github.com/openminion/openminion/issues/1031) (`sessions.py:95`, `execution.py:176`)
+2. **`openminion/openminion#1032`**: [`setup: Gemini preset recommends nonexistent model 'gemini-3.6-flash'`](https://github.com/openminion/openminion/issues/1032) (`setup_catalog.py:237`)
+
+Once the OpenMinion team acknowledges either issue as in scope, open the corresponding fix PR from `https://github.com/zhitongblog/openminion` and attach both links to your Hackathon #5 submission!
+
+- **Public Source Repository**: `https://github.com/zhitongblog/releaseguard-minion`

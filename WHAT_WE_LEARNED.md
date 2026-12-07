@@ -31,7 +31,7 @@ Below are **6 concrete, reproducible rough edges and actionable product improvem
 
 ---
 
-## 3. Failed First Turn Permanently Locks `session_id` to the Failed `agent_id`
+## 3. Failed First Turn Permanently Locks `session_id` to the Failed `agent_id` — [Reported as #1031](https://github.com/openminion/openminion/issues/1031)
 
 - **Steps to reproduce**:
   1. Run `Agent(agent_id="gemini-flash", session_id="probe-tool-call").run(...)` when `gemini-flash` fails with HTTP `402 Payment Required` (0 completed turns).
@@ -57,7 +57,7 @@ Below are **6 concrete, reproducible rough edges and actionable product improvem
 
 ---
 
-## 6. Provider Catalog Recommended Model Drift
+## 6. Provider Catalog Recommended Model Drift — [Reported as #1032](https://github.com/openminion/openminion/issues/1032)
 
 - **Observation**: `openminion setup --list-providers --json` recommends `gemini-3.6-flash` for the `gemini` provider, which is not available on Google's live OpenAI-compatible `/v1beta/openai/models` catalog (`gemini-2.5-flash`, `gemini-2.5-flash-lite`, and `gemini-3-flash-preview` are available).
 - **Suggested fix**: Periodically validate `recommended_models` in CI or mark catalog defaults as hints with an interactive model-list fetch during `openminion setup`.
