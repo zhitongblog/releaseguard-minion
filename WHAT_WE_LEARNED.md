@@ -18,14 +18,16 @@ Below are **6 concrete, reproducible rough edges and actionable product improvem
 
 ---
 
-## 2. Freshness Grounding Guard False-Positive on Local Session Follow-Ups
+## 2. Freshness Grounding Guard False-Positive Overrides `output_type=BaseModel` JSON (Root Cause Located)
 
-- **Observed in live run** (`trace_id: 937e4a288b7249eb959f610fde830af1`, `artifacts/rg-20261207-132759_circuitgrid-daily_evidence.json`):
-  - Prompt: *"In 2 concise bullet points, summarize the top action item and confirm the decision from the release audit you just ran in this session."*
+- **Observed in live runs** (`trace_id: 937e4a288b7249eb959f610fde830af1` and `artifacts/rg-20261207-133139_circuitgrid-daily_evidence.json`):
+  - Prompt: Local repository synthesis / session follow-up containing git dates and words like `"audit"` / `"regulation"` / `"decision"`, **including turns with `output_type=ReleaseAuditVerdict` and `output_type=SecurityPeerReview`**.
   - Actual OpenMinion response:
-    > `ollama-local: I couldn't provide a grounded current regulation answer because Missing live-data evidence for a freshness-sensitive answer.. Please retry with live data available so I can answer with sources and an exact date.`
-- **Why it matters**: Words like `"audit"` / `"decision"` in an engineering workflow should not trigger a web-freshness `"current regulation"` refusal when the user is explicitly referencing prior turns in a local session (`session_id`).
-- **Suggested fix**: Scope freshness/regulation guards to queries lacking local workspace/session grounding or expose a per-turn/per-agent opt-out flag (e.g., `grounding_policy="local_workspace"`).
+    > `ollama-local: I couldn't provide a grounded current regulation answer because Missing live-data evidence for a freshness-sensitive answer.; Missing exact-date evidence for an exact-date freshness answer..`
+  - **Source-level root cause**: In `src/openminion/modules/brain/runtime/verification/policy.py:271-315` (`verify_freshness_answer` & `build_freshness_failure_message`), when the heuristic freshness classifier marks a local prompt as `time_sensitive` + `require_live_data`, any pure synthesis turn (where `action_result` is `None` because verified tool outputs were passed in from a previous turn or session) fails `_has_structured_evidence(action_result)` and **overwrites the model's valid JSON output with a prose refusal string**, causing `AgentOutputValidationError` (`Invalid JSON: expected value at line 1 column 1`).
+- **Suggested fix**:
+  1. Do not classify local repository/code/git synthesis prompts as `current regulation` web-freshness queries.
+  2. Never overwrite an `output_type`-constrained turn with an unstructured prose refusal string without raising a typed `FreshnessVerificationError` or allowing a per-agent/per-turn opt-out (`grounding_policy="local_workspace"`).
 
 ---
 
